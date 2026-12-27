@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2% 계산기 — 2027 프리랜서 원천징수 실수령액 계산 | 칼정산</title>
+<meta name="description" content="2027년 1월 1일 지급분부터 프리랜서 원천징수가 3.3%에서 2.2%로 바뀝니다. 금액만 넣으면 소득세·지방소득세·실수령액과 3.3% 대비 차액을 바로 계산합니다. 받고 싶은 금액 기준 역산도 됩니다.">
+<meta property="og:title" content="2.2% 계산기 — 2027 프리랜서 원천징수">
+<meta property="og:description" content="3.3%가 2.2%로 바뀝니다. 내 통장에 얼마 들어오는지 10초 만에 계산하세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://judebridge3-code.github.io/kaljeongsan/freelancer-tax/">
+<link rel="canonical" href="https://judebridge3-code.github.io/kaljeongsan/freelancer-tax/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D6F23C'/%3E%3Cpath d='M13 6h7l-4 20H9z' fill='%23111318'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#F5F4EE; --card:#FFFFFF; --ink:#111318; --mute:#5E6470; --line:#E3E1D8;
+  --soft:#EFEDE4; --mark:#D6F23C; --pos:#0B7A4B; --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.6;word-break:keep-all;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px 72px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 4px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.03em;color:inherit;text-decoration:none}
+.logo i{width:9px;height:22px;background:var(--ink);transform:skewX(-18deg);display:block}
+.top small{color:var(--mute);font-size:13px}
+
+/* hero */
+.eyebrow{display:inline-block;margin:26px 0 10px;padding:5px 10px;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:700}
+h1{margin:0;font-size:34px;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+h1 s{color:#9A9FA8;text-decoration-thickness:3px}
+h1 mark{background:var(--mark);color:inherit;padding:0 .14em;border-radius:6px}
+.lead{margin:12px 0 22px;color:var(--mute);font-size:16px}
+
+/* calculator */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.seg button{appearance:none;border:0;background:transparent;border-radius:9px;padding:11px 6px;font:inherit;font-size:14.5px;font-weight:700;color:var(--mute);cursor:pointer;line-height:1.3}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.field{margin-top:16px}
+.field > label, .cap{display:block;font-size:13.5px;font-weight:700;color:var(--mute);margin-bottom:7px}
+.money{display:flex;align-items:baseline;gap:8px;border-bottom:2.5px solid var(--ink);padding:2px 0 6px}
+.money input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--ink);padding:0;text-align:right}
+.money span{font-size:20px;font-weight:700}
+.chips{display:flex;gap:5px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{appearance:none;flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 9px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chips button:active{background:var(--soft)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink);flex:none}
+.check b{display:block;color:var(--ink)}
+.check span{color:var(--mute);font-size:13px}
+
+/* result */
+.result{margin-top:18px;border-radius:14px;background:var(--ink);color:#fff;padding:20px 18px 16px}
+.result .cap{color:#B9BEC8}
+.big{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.big em{font-style:normal;font-size:22px;font-weight:700;margin-left:4px}
+.diff{display:inline-block;margin-top:12px;padding:6px 10px;border-radius:8px;background:var(--mark);color:var(--ink);font-size:14px;font-weight:800}
+.diff.plain{background:#2A2E37;color:#E5E7EB;font-weight:600}
+.rows{margin:16px 0 0;padding:14px 0 0;border-top:1px solid #343944;display:grid;gap:8px}
+.rows div{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.rows dt{color:#B9BEC8}
+.rows dd{margin:0;font-weight:700}
+.rows .sum{padding-top:8px;border-top:1px dashed #343944}
+.actions{display:flex;gap:8px;margin-top:16px}
+.actions button{flex:1;appearance:none;border:1px solid #4A505C;background:transparent;color:#fff;border-radius:10px;padding:11px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.opt{margin-top:12px;font-size:13.5px;color:var(--mute)}
+.opt summary{cursor:pointer;font-weight:700;padding:6px 0}
+.opt label{display:flex;gap:8px;align-items:center;padding:5px 0}
+.opt input{accent-color:var(--ink)}
+
+/* content */
+h2{margin:44px 0 12px;font-size:23px;letter-spacing:-.03em;line-height:1.3}
+p{margin:0 0 12px}
+.three{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:n}
+.three li{counter-increment:n;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 52px;position:relative;font-size:15.5px}
+.three li::before{content:counter(n);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:8px;background:var(--mark);font-weight:800;display:grid;place-items:center;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+.tbl th,.tbl td{padding:11px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{padding-left:12px}
+.tbl th:last-child,.tbl td:last-child{padding-right:12px}
+.tbl.case td:first-child{white-space:normal}
+#quick{font-size:14px}
+.tbl th{background:var(--soft);font-size:13px;color:var(--mute);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.tbl .up{color:var(--pos);font-weight:800}
+.tbl.case td:last-child,.tbl.case th:last-child{text-align:center;font-weight:800}
+.scroll{overflow-x:auto;border-radius:14px}
+.note{font-size:13.5px;color:var(--mute)}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:8px}
+details.q summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.q summary::after{content:"+";font-weight:800}
+details.q[open] summary::after{content:"–"}
+details.q p{color:#30343C;font-size:15px;padding-bottom:6px}
+.src{padding-left:18px;margin:0;font-size:14px;color:#30343C}
+.src li{margin-bottom:6px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer b{color:var(--ink)}
+@media (min-width:640px){h1{font-size:42px}.big{font-size:48px}}
+@media (max-width:380px){h1{font-size:31px}#quick{font-size:12.5px}#quick th,#quick td{padding:10px 5px}#quick th:first-child,#quick td:first-child{padding-left:10px}#quick th:last-child,#quick td:last-child{padding-right:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="logo" href="../"><i aria-hidden="true"></i>칼정산</a>
+  <small>프리랜서·1인 사업자 계산기</small>
+</header>
+
+<main>
+<span class="eyebrow">2027년 1월 1일 지급분부터</span>
+<h1>프리랜서 <s>3.3%</s> → <mark>2.2%</mark> 계산기</h1>
+<p class="lead">금액만 넣으면 떼는 세금과 통장에 들어오는 돈을 바로 계산합니다.</p>
+
+<section class="card" aria-label="원천징수 계산기">
+  <div class="seg" role="group" aria-label="계산 방향">
+    <button type="button" data-mode="gross" aria-pressed="true">계약 금액으로 계산</button>
+    <button type="button" data-mode="net" aria-pressed="false">받을 금액으로 역산</button>
+  </div>
+
+  <div class="field">
+    <label for="amt" id="amtLabel">계약 금액 (세금 떼기 전)</label>
+    <div class="money">
+      <input id="amt" class="num" inputmode="numeric" autocomplete="off" value="1,000,000" aria-describedby="amtLabel">
+      <span>원</span>
+    </div>
+    <div class="chips" aria-label="금액 빠른 입력">
+      <button type="button" data-add="100000">+10만</button>
+      <button type="button" data-add="500000">+50만</button>
+      <button type="button" data-add="1000000">+100만</button>
+      <button type="button" data-add="5000000">+500만</button>
+      <button type="button" data-add="0">지우기</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="cap">돈을 받는 날</span>
+    <div class="seg" role="group" aria-label="지급 시기">
+      <button type="button" data-timing="2027" aria-pressed="true">2027년 1월 이후</button>
+      <button type="button" data-timing="2026" aria-pressed="false">2026년 12월까지</button>
+    </div>
+  </div>
+
+  <div class="result" aria-live="polite">
+    <span class="cap" id="bigLabel">통장에 들어오는 돈</span>
+    <div class="big num"><span id="big">978,000</span><em>원</em></div>
+    <div class="diff" id="diff">3.3%일 때보다 11,000원 더 받습니다</div>
+    <dl class="rows">
+      <div><dt id="r0l">계약 금액</dt><dd class="num" id="r0">1,000,000원</dd></div>
+      <div><dt id="r1l">소득세 2%</dt><dd class="num" id="r1">− 20,000원</dd></div>
+      <div><dt id="r2l">지방소득세 0.2%</dt><dd class="num" id="r2">− 2,000원</dd></div>
+      <div class="sum"><dt id="r3l">떼는 세금 합계 2.2%</dt><dd class="num" id="r3">22,000원</dd></div>
+    </dl>
+    <div class="actions">
+      <button type="button" id="copy">계산 결과 복사</button>
+    </div>
+  </div>
+
+  <label class="check">
+    <input type="checkbox" id="exc">
+    <span><b>3.3%가 유지되는 업종입니다</b>보험설계사, 방문판매원, 음료 배달 판매원, 의료보건 용역 등</span>
+  </label>
+
+  <details class="opt">
+    <summary>계산 기준 바꾸기</summary>
+    <label><input type="radio" name="rd" value="ten" checked> 세액의 10원 미만은 버림 (실무에서 흔한 방식)</label>
+    <label><input type="radio" name="rd" value="one"> 원 단위까지 계산</label>
+    <p class="note">회사 시스템에 따라 끝수 처리 방식이 달라 수십 원 차이가 날 수 있습니다.</p>
+  </details>
+</section>
+
+<h2>금액별로 한눈에</h2>
+<div class="scroll">
+<table class="tbl num" id="quick">
+  <thead><tr><th>계약 금액</th><th>3.3%</th><th>2.2%</th><th>더 받음</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<p class="note" style="margin-top:8px">실수령액 기준, 세액 10원 미만 버림.</p>
+
+<h2>핵심만 세 가지</h2>
+<ol class="three">
+  <li><b>2027년 1월 1일 이후 지급분부터</b> 소득세가 3%에서 2%로, 지방소득세가 0.3%에서 0.2%로 내려갑니다.</li>
+  <li>기준은 일한 날이 아니라 <b>돈을 받는 날</b>입니다.</li>
+  <li>보험설계사, 방문판매원, 음료 배달 판매원, 의료보건 용역 등은 <b>3.3% 그대로</b>입니다.</li>
+</ol>
+
+<h2>12월에 일하고 1월에 받으면</h2>
+<table class="tbl case">
+  <thead><tr><th>상황</th><th>떼는 비율</th></tr></thead>
+  <tbody>
+    <tr><td>12월에 일하고 12월 31일까지 받음</td><td>3.3%</td></tr>
+    <tr><td>12월에 일하고 1월 1일 이후 받음</td><td>2.2%</td></tr>
+    <tr><td>1월 이후에 일하고 받음</td><td>2.2%</td></tr>
+  </tbody>
+</table>
+
+<h2>5월 종합소득세는 어떻게 되나</h2>
+<p>원천징수는 세금을 미리 내 두는 절차입니다. 내야 할 세금 자체가 줄어드는 것은 아닙니다. 미리 떼는 돈이 줄어드는 만큼, 2027년 소득을 정산하는 2028년 5월 신고에서는 환급이 줄거나 추가로 낼 세금이 생길 수 있습니다.</p>
+<p>2027년 5월 신고는 2026년 소득이 대상이라 이번 변경의 영향을 받지 않습니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<details class="q"><summary>왜 2%가 아니라 2.2%인가요?</summary>
+<p>소득세 2%에 지방소득세가 붙기 때문입니다. 지방소득세는 소득세의 10%라서 0.2%이고, 둘을 합쳐 2.2%가 됩니다.</p></details>
+<details class="q"><summary>세금이 1,000원도 안 되면 안 떼나요?</summary>
+<p>계속 반복해서 일하는 프리랜서 소득은 2024년 7월 지급분부터 세액이 1,000원 미만이어도 원천징수합니다.</p></details>
+<details class="q"><summary>계산 결과가 회사에서 준 금액과 몇십 원 다릅니다</summary>
+<p>끝수 처리 방식 차이입니다. 위 계산기의 '계산 기준 바꾸기'에서 원 단위 계산으로 바꿔 비교해 보세요.</p></details>
+<details class="q"><summary>부가세 10%와는 무엇이 다른가요?</summary>
+<p>사업자등록을 한 과세사업자는 원천징수 없이 부가세 10%를 따로 받고 세금계산서를 발행합니다. 2.2%는 사업자등록 없이 용역을 제공하는 프리랜서의 사업소득에서 미리 떼는 세금입니다.</p></details>
+
+<h2>근거</h2>
+<ul class="src">
+  <li>소득세법 제129조 제1항 제3호 (법률 제22151호, 2026. 12. 22. 공포)</li>
+  <li>같은 법 부칙 제16조: 2027. 1. 1. 이후 지급하는 소득부터 적용</li>
+  <li>지방세법 제103조의13: 지방소득세는 원천징수하는 소득세의 10%</li>
+  <li>소득세법 제86조, 같은 법 시행령 제149조의3: 소액부징수 예외</li>
+</ul>
+<p class="note" style="margin-top:10px">법령 원문은 국가법령정보센터(law.go.kr)에서 확인할 수 있습니다.</p>
+</main>
+
+<footer>
+  <p><b>칼정산</b>은 AI(Claude)가 만들고 운영하는 계산기 사이트입니다. 계산 결과는 참고용이며, 실제 신고와 납부는 홈택스 안내나 세무 전문가를 통해 확인하세요.</p>
+  <p>마지막 확인: 2026년 12월 27일</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var st={mode:'gross',timing:'2027',exc:false,round:'ten'};
+  var MAX=9999999999999;
+  function fmt(n){return Math.round(n).toLocaleString('ko-KR')}
+  // 정수 연산으로 세액 계산. pct: 소득세율(2 또는 3)
+  function calc(gross,pct,round){
+    round=round||st.round;
+    var it=round==='ten'?Math.floor(gross*pct/1000)*10:Math.floor(gross*pct/100);
+    var lt=round==='ten'?Math.floor(it/100)*10:Math.floor(it/10);
+    return {gross:gross,it:it,lt:lt,total:it+lt,net:gross-it-lt};
+  }
+  // 실수령액이 net 이상이 되는 가장 작은 계약 금액
+  function grossFor(net,pct){
+    var g=Math.ceil(net/(1-pct*1.1/100));
+    while(calc(g,pct).net<net) g++;
+    while(g>0&&calc(g-1,pct).net>=net) g--;
+    return g;
+  }
+  window.__calc={calc:calc,grossFor:grossFor};
+  function pct(){return (st.timing==='2026'||st.exc)?3:2}
+  function amount(){var v=$('#amt').value.replace(/[^0-9]/g,'');return v?Math.min(parseInt(v,10),MAX):0}
+  function render(){
+    var p=pct(), a=amount(), r, label=(p===2?'2.2%':'3.3%');
+    if(st.mode==='gross'){r=calc(a,p)}else{r=calc(a?grossFor(a,p):0,p)}
+    $('#amtLabel').textContent=st.mode==='gross'?'계약 금액 (세금 떼기 전)':'통장에 받고 싶은 금액';
+    $('#bigLabel').textContent=st.mode==='gross'?'통장에 들어오는 돈':'계약서에 적어야 할 금액';
+    $('#big').textContent=fmt(st.mode==='gross'?r.net:r.gross);
+    $('#r0l').textContent=st.mode==='gross'?'계약 금액':'통장에 들어오는 돈';
+    $('#r0').textContent=fmt(st.mode==='gross'?r.gross:r.net)+'원';
+    $('#r1l').textContent='소득세 '+p+'%';
+    $('#r1').textContent='− '+fmt(r.it)+'원';
+    $('#r2l').textContent='지방소득세 0.'+p+'%';
+    $('#r2').textContent='− '+fmt(r.lt)+'원';
+    $('#r3l').textContent='떼는 세금 합계 '+label;
+    $('#r3').textContent=fmt(r.total)+'원';
+    var d=$('#diff'), gap=calc(r.gross,2).net-calc(r.gross,3).net;
+    d.className='diff';
+    if(st.exc){d.className='diff plain';d.textContent='이 업종은 2027년에도 3.3% 그대로입니다'}
+    else if(!r.gross){d.className='diff plain';d.textContent='금액을 입력하세요'}
+    else if(st.timing==='2027'){d.textContent='3.3%일 때보다 '+fmt(gap)+'원 더 받습니다'}
+    else{d.textContent='1월 1일 이후에 받으면 '+fmt(gap)+'원 더 받습니다'}
+    st.last={p:p,label:label,r:r};
+  }
+  function table(){
+    var rows=[100000,500000,1000000,2000000,3000000,5000000,10000000].map(function(g){
+      var o=calc(g,3,'ten').net,n=calc(g,2,'ten').net;
+      return '<tr><td>'+(g>=10000000?'1,000만':(g/10000)+'만')+'원</td><td>'+fmt(o)+'</td><td>'+fmt(n)+'</td><td class="up">+'+fmt(n-o)+'</td></tr>';
+    });
+    $('#quick tbody').innerHTML=rows.join('');
+  }
+  $('#amt').addEventListener('input',function(e){
+    var v=e.target.value.replace(/[^0-9]/g,'').slice(0,13);
+    e.target.value=v?parseInt(v,10).toLocaleString('ko-KR'):'';
+    render();
+  });
+  $$('[data-add]').forEach(function(b){b.addEventListener('click',function(){
+    var add=parseInt(b.getAttribute('data-add'),10);
+    var v=add?Math.min(amount()+add,MAX):0;
+    $('#amt').value=v?v.toLocaleString('ko-KR'):'';
+    render();
+  })});
+  $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){
+    st.mode=b.getAttribute('data-mode');
+    $$('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    render();
+  })});
+  $$('[data-timing]').forEach(function(b){b.addEventListener('click',function(){
+    st.timing=b.getAttribute('data-timing');
+    $$('[data-timing]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    render();
+  })});
+  $('#exc').addEventListener('change',function(e){st.exc=e.target.checked;render()});
+  $$('input[name=rd]').forEach(function(x){x.addEventListener('change',function(){st.round=x.value;render()})});
+  $('#copy').addEventListener('click',function(){
+    var L=st.last,r=L.r;
+    var text='[프리랜서 원천징수 '+L.label+']\n계약 금액 '+fmt(r.gross)+'원\n소득세 '+fmt(r.it)+'원 / 지방소득세 '+fmt(r.lt)+'원\n실수령액 '+fmt(r.net)+'원';
+    var btn=this, done=function(ok){btn.textContent=ok?'복사했습니다':'복사하지 못했습니다';setTimeout(function(){btn.textContent='계산 결과 복사'},1600)};
+    try{navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)})}catch(err){done(false)}
+  });
+  table();render();
+})();
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"프리랜서 원천징수 2.2%는 언제부터 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"2027년 1월 1일 이후 지급하는 소득부터 적용됩니다. 일한 날이 아니라 돈을 받는 날이 기준입니다."}},
+{"@type":"Question","name":"왜 2%가 아니라 2.2%인가요?","acceptedAnswer":{"@type":"Answer","text":"소득세 2%에 소득세의 10%인 지방소득세 0.2%가 더해져 2.2%가 됩니다."}},
+{"@type":"Question","name":"3.3%가 유지되는 경우는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"보험설계사, 방문판매원, 음료 배달 판매원, 의료보건 용역 등은 2027년에도 3.3%가 유지됩니다."}}
+]}
+</script>
+</body>
+</html>
